@@ -23,6 +23,7 @@
  */
 package org.tap4j.plugin;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import hudson.Util;
 import hudson.model.AbstractBuild;
 import hudson.model.Action;
@@ -44,6 +45,10 @@ import java.util.Collections;
 /**
  * @since 0.1
  */
+@SuppressFBWarnings(
+        value = "PA_PUBLIC_PRIMITIVE_ATTRIBUTE",
+        justification = "Required for Jenkins/Staplermapping or legacy API"
+)
 public class TapTestResultAction
         implements StaplerProxy, SimpleBuildStep.LastBuildAction, HealthReportingAction, RunAction2 {
 
@@ -99,7 +104,7 @@ public class TapTestResultAction
     }
 
     public TapStreamResult getResult() {
-        return new TapStreamResult(owner, tapResult);
+        return new TapStreamResult(run, tapResult);
     }
 
     /* (non-Javadoc)
