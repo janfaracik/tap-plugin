@@ -31,6 +31,8 @@ import hudson.model.HealthReport;
 import hudson.model.HealthReportingAction;
 import hudson.model.Job;
 import hudson.model.Run;
+import hudson.tasks.junit.Messages;
+import hudson.tasks.test.AbstractTestResultAction;
 import jenkins.model.RunAction2;
 import jenkins.tasks.SimpleBuildStep;
 import jenkins.util.NonLocalizable;
@@ -49,7 +51,7 @@ import java.util.Collections;
         value = "PA_PUBLIC_PRIMITIVE_ATTRIBUTE",
         justification = "Required for Jenkins/Staplermapping or legacy API"
 )
-public class TapTestResultAction
+public class TapTestResultAction extends AbstractTestResultAction<TapTestResultAction>
         implements StaplerProxy, SimpleBuildStep.LastBuildAction, HealthReportingAction, RunAction2 {
 
     public transient Run<?, ?> run;
@@ -62,6 +64,10 @@ public class TapTestResultAction
         setRunAndOwner(r);
 
         this.tapResult = tapResult;
+    }
+
+    public Run<?, ?> getObject() {
+        return run;
     }
 
     /**
@@ -104,7 +110,7 @@ public class TapTestResultAction
     }
 
     public TapStreamResult getResult() {
-        return new TapStreamResult(run, tapResult);
+        return new TapStreamResult(run, tapResult, this);
     }
 
     /* (non-Javadoc)

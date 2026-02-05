@@ -24,29 +24,24 @@
 package org.tap4j.plugin.model;
 
 import edu.umd.cs.findbugs.annotations.Nullable;
-import hudson.model.Actionable;
 import hudson.model.Run;
 import hudson.tasks.junit.CaseResult;
-import hudson.tasks.junit.TestResultAction;
 import hudson.tasks.test.AbstractTestResultAction;
 import hudson.tasks.test.TabulatedResult;
 import hudson.tasks.test.TestObject;
 import hudson.tasks.test.TestResult;
-import org.kohsuke.accmod.Restricted;
-import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.kohsuke.stapler.StaplerRequest2;
 import org.kohsuke.stapler.StaplerResponse2;
 import org.kohsuke.stapler.export.Exported;
 import org.tap4j.model.TestSet;
-import org.tap4j.plugin.TapParser;
 import org.tap4j.plugin.TapResult;
+import org.tap4j.plugin.TapTestResultAction;
 import org.tap4j.util.StatusValues;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.logging.Logger;
 
 /**
  * A tabulated TAP Stream result.
@@ -57,12 +52,14 @@ public class TapStreamResult extends TabulatedResult {
 
     private static final long serialVersionUID = 8337146933697574082L;
     private final transient Run<?, ?> owner;
+    private final transient TapTestResultAction tapTestResultAction;
     private List<TestResult> children = new ArrayList<>();
     private TapResult tapResult;
 
-    public TapStreamResult(Run<?, ?> owner, TapResult tapResult) {
+    public TapStreamResult(Run<?, ?> owner, TapResult tapResult, TapTestResultAction tapTestResultAction) {
         this.owner = owner;
         this.tapResult = tapResult;
+        this.tapTestResultAction = tapTestResultAction;
         setChildrenInfo();
     }
     
@@ -80,6 +77,15 @@ public class TapStreamResult extends TabulatedResult {
     @Override
     public Run<?, ?> getRun() {
         return owner;
+    }
+
+    public String getTitle() {
+        return getDisplayName();
+    }
+
+    @Override
+    public AbstractTestResultAction getParentAction() {
+        return tapTestResultAction;
     }
 
     /* (non-Javadoc)
