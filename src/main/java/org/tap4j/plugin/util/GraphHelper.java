@@ -180,7 +180,7 @@ public class GraphHelper
      *            URL to get to the method from a build test result page
      * @return the chart
      */
-    public static JFreeChart createMethodChart( StaplerRequest2 req,
+    public static JFreeChart createMethodChart(StaplerRequest2 req,
             final CategoryDataset dataset,
             final Map<NumberOnlyBuildLabel, String> statusMap,
             final String methodUrl )
